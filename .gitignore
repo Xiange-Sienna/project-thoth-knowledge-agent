@@ -1,0 +1,15 @@
+# Team-internal documents
+Project_Thoth_团队文档.md
+check in_team division.md
+
+# Claude Code local config
+.claude/
+
+# Environment files
+.env
+.env.local
+*.env
+
+# OS
+.DS_Store
+Thumbs.db
