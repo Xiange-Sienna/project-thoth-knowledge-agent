@@ -2,9 +2,9 @@
 
 > A human-governed AI knowledge system that captures expert know-how, publishes only approved knowledge, and routes unanswered questions to the right subject-matter expert.
 
-**Portfolio project:** T-Mobile x GIX hackathon proof of concept  
-**Outcome:** 96.7 / 100 on the final capability benchmark  
-**Stack:** Next.js, FastAPI, PostgreSQL, Supabase pgvector, OpenRouter
+- **Portfolio project:** T-Mobile x GIX hackathon proof of concept
+- **Focus:** governed knowledge capture, approval, grounded Q&A, and expert routing
+- **Stack:** Next.js, FastAPI, PostgreSQL, Supabase pgvector, OpenRouter
 
 ## Why this product exists
 
@@ -36,22 +36,20 @@ The key product decision was to optimize for **trust, traceability, and safe esc
 | Retrieve safely | Ask questions against approved knowledge only, with source attribution and a disclaimer |
 | Handle uncertainty | Receive a clarifying question when intent is vague |
 | Escalate intelligently | Route a question to one or more relevant SMEs, or to an administrator when no match exists |
-| Evaluate objectively | Exercise the same workflow through a standardized 17-endpoint benchmark API |
+| Evaluate consistently | Exercise the core workflow through a repeatable API-level evaluation suite |
 
-## Evidence and results
+## Validation approach
 
-The final benchmark covered all eight required capabilities. The system scored **96.7 / 100**, including full credit for onboarding, interview, material upload, synthesis, approval, grounded Q&A, and clarification. Routing scored 5 / 6 because one benchmark prompt had conflicting expected behavior across two sections.
-
-See [benchmark results](docs/benchmark-results.md) for the score breakdown and the trade-off behind the one missed routing case.
+The prototype includes unit and behavior tests plus API-level evaluation scripts for onboarding, interview, material upload, synthesis, approval, grounded Q&A, clarification, and routing. These artifacts support repeatable engineering checks during development.
 
 ## My contribution
 
 **Sienna Zhang - Backend & AI lead / system integrator**
 
-- Built and integrated the FastAPI backend and the 17 benchmark endpoints.
+- Built and integrated the FastAPI backend and its end-to-end evaluation API surface.
 - Implemented the LLM-backed interview, synthesis, grounded Q&A, clarification, and routing flows.
 - Connected persistent knowledge storage and vector retrieval through Supabase and pgvector.
-- Added automated benchmark and quality-evaluation scripts, then used failures to tighten retrieval and routing behavior.
+- Added automated capability and quality-evaluation scripts, then used test failures to tighten retrieval and routing behavior.
 - Integrated team branches, fixed API-contract gaps, and prepared deployment configuration.
 
 This was a four-person team project. See [credits and project notice](NOTICE.md) for the full team and scope statement.
@@ -77,7 +75,7 @@ Three interfaces separate responsibilities:
 - **SME:** contributes expertise and reviews synthesized knowledge.
 - **Administrator:** performs the final publication gate and handles unmatched escalations.
 
-For the data model and decision logic, read [architecture](docs/architecture.md). The benchmark contract is in [API specification](docs/api-specification.md).
+For the data model and decision logic, read [architecture](docs/architecture.md).
 
 ## Repository structure
 
@@ -87,8 +85,8 @@ For the data model and decision logic, read [architecture](docs/architecture.md)
 |-- backend/             # FastAPI application, domain routers, AI and retrieval logic
 |   `-- tests/           # Unit and behavior tests for all core capabilities
 |-- database/            # PostgreSQL schema and pgvector search function
-|-- scripts/             # Benchmark and LLM quality-evaluation utilities
-|-- docs/                # Architecture, setup, benchmark evidence, and case study
+|-- scripts/             # Capability and LLM quality-evaluation utilities
+|-- docs/                # Architecture, setup, and product case study
 `-- render.yaml          # Backend deployment blueprint
 ```
 
@@ -133,4 +131,3 @@ The tests mock external services and cover authentication, SME onboarding, inter
 This repository is an educational proof of concept, not a production T-Mobile system. A production release would need tenant isolation, row-level security, enterprise identity, encrypted secret management, audit retention, content lifecycle policies, observability, and formal model-risk evaluation. The current database setup prioritizes rapid demonstration and must not be used with sensitive enterprise data.
 
 Read the fuller product narrative in [portfolio case study](docs/portfolio-case-study.md).
-

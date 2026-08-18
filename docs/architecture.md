@@ -25,8 +25,8 @@ flowchart LR
 | `routers/materials.py` | Ingest supporting text and files |
 | `routers/knowledge.py` | Synthesize, edit, approve, reject, and publish knowledge |
 | `routers/query.py` | Decide between clarification, retrieval, routing, and escalation |
-| `routers/auth.py` | Protect benchmark and role-specific endpoints |
-| `routers/system.py` | Health and benchmark-state maintenance |
+| `routers/auth.py` | Protect evaluation and role-specific endpoints |
+| `routers/system.py` | Health and evaluation-state maintenance |
 | `db.py` | Persistence and vector-search access |
 | `ai.py` | Chat and embedding model adapters |
 
@@ -70,9 +70,8 @@ Core entities are `smes`, `interviews`, `interview_turns`, `materials`, `knowled
 - A higher-capability chat model handles interview follow-ups, synthesis, and grounded answers.
 - A smaller model handles lightweight classification where appropriate.
 - A dedicated embedding model converts approved knowledge and questions into 1,536-dimensional vectors.
-- Each LLM-backed benchmark response records token usage so cost can be evaluated alongside quality.
+- Each LLM-backed evaluation response records token usage so cost can be considered alongside quality.
 
 ## Security boundary
 
-The current implementation is a prototype. The database schema and demo-key flow are optimized for a time-boxed benchmark. Production use requires SSO, authorization policies, row-level security, tenant isolation, managed secrets, audit retention, data-classification controls, and ongoing adversarial evaluation.
-
+The current implementation is a prototype. The database schema and demo-key flow are optimized for a time-boxed demonstration. Production use requires SSO, authorization policies, row-level security, tenant isolation, managed secrets, audit retention, data-classification controls, and ongoing adversarial evaluation.

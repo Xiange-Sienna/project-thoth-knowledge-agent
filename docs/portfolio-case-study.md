@@ -36,15 +36,15 @@ This makes uncertainty visible in the interface and testable in the API.
 
 ### 3. Retrieval thresholds encode a business trade-off
 
-A loose vector threshold increased answer coverage but also pulled unrelated knowledge into responses. Benchmark failures led the team to tighten the threshold and add an early-routing check for broad domain questions. The result improved routing from 0 / 6 to 5 / 6 without sacrificing higher-weight grounded-Q&A cases.
+A loose vector threshold increased answer coverage but also pulled unrelated knowledge into responses. Internal evaluation exposed the conflict between broad-domain routing and fact-based Q&A, leading the team to tighten the threshold and add an early-routing check for broad domain questions.
 
-### 4. Standardized endpoints made the prototype measurable
+### 4. Repeatable evaluation made behavior testable
 
-All eight capabilities were exposed through a common benchmark contract. This turned qualitative demo claims into repeatable checks for behavior, latency, token use, persistence, and guardrails.
+Core capabilities were exposed through a common API contract. This turned qualitative demo claims into repeatable engineering checks for behavior, latency, token use, persistence, and guardrails.
 
-## Outcome
+## Validation
 
-The final system scored **96.7 / 100** on the formal benchmark. Seven capability areas received full credit; the single missed routing test duplicated a grounded-Q&A prompt but expected a different response type.
+The repository includes automated unit and behavior tests, along with API-level evaluation utilities for exercising the main knowledge lifecycle. These checks informed iteration during the hackathon.
 
 ## What I would do next
 
@@ -53,4 +53,3 @@ The final system scored **96.7 / 100** on the formal benchmark. Seven capability
 - Replace prototype authentication with SSO and role-based authorization.
 - Enforce tenant isolation and row-level security before ingesting real enterprise data.
 - Add evaluation sets based on production-like failure modes rather than only happy-path capability tests.
-

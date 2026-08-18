@@ -36,7 +36,7 @@ Set these values in `backend/.env`:
 | `OPENROUTER_API_KEY` | Chat and embedding model access |
 | `SUPABASE_URL` | Supabase project URL |
 | `SUPABASE_KEY` | Supabase API key for the local prototype |
-| `BENCHMARK_API_KEY` | Shared local demo key used by the frontend and benchmark scripts |
+| `BENCHMARK_API_KEY` | Shared local demo key used by the frontend and evaluation scripts (legacy variable name) |
 | `ALLOWED_ORIGIN` | Frontend origin, normally `http://localhost:3000` |
 
 Start the API:
@@ -67,9 +67,9 @@ cd backend
 pytest -q
 ```
 
-## 5. Run the local benchmark
+## 5. Run the local capability evaluation
 
-With the backend running, expose the same demo key to the benchmark process:
+With the backend running, expose the same demo key to the evaluation process. The script retains its original filename for compatibility:
 
 ```bash
 # macOS/Linux
@@ -82,4 +82,3 @@ python scripts/benchmark_test.py
 ```
 
 Run commands from the repository root. `THOTH_BASE_URL` can override the default `http://localhost:8000/api/v1` target.
-
